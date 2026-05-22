@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Pagamento | EventPrime</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      background:#0f172a;
+      color:white;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:30px;
+    }
+
+    .payment-container{
+
+      width:100%;
+      max-width:1200px;
+
+      display:grid;
+      grid-template-columns:1fr 1fr;
+
+      background:#111827;
+
+      border-radius:30px;
+
+      overflow:hidden;
+
+      border:1px solid rgba(255,255,255,0.08);
+
+      box-shadow:0 25px 50px rgba(0,0,0,0.35);
+
+    }
+
+    /* LEFT */
+
+    .left{
+
+      padding:50px;
+
+      background:linear-gradient(135deg,#0f172a,#111827);
+
+      border-right:1px solid rgba(255,255,255,0.08);
+
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+
+    }
+
+    .logo{
+      font-size:2rem;
+      font-weight:700;
+      color:#38bdf8;
+      margin-bottom:40px;
+    }
+
+    .event-box{
+
+      background:#1e293b;
+
+      padding:30px;
+
+      border-radius:20px;
+
+      margin-bottom:25px;
+
+    }
+
+    .event-box h2{
+      margin-bottom:15px;
+      font-size:1.8rem;
+    }
+
+    .event-box p{
+      color:#cbd5e1;
+      margin-bottom:10px;
+    }
+
+    .price{
+      font-size:2.2rem;
+      font-weight:700;
+      color:#38bdf8;
+      margin-top:20px;
+    }
+
+    .security{
+      color:#94a3b8;
+      line-height:1.8;
+    }
+
+    /* RIGHT */
+
+    .right{
+      padding:50px;
+    }
+
+    .title{
+      font-size:2rem;
+      margin-bottom:10px;
+    }
+
+    .subtitle{
+      color:#94a3b8;
+      margin-bottom:35px;
+    }
+
+    .input-group{
+      margin-bottom:20px;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .input-group label{
+      margin-bottom:8px;
+      color:#cbd5e1;
+    }
+
+    .input-group input{
+
+      padding:15px;
+
+      border:none;
+      outline:none;
+
+      border-radius:14px;
+
+      background:#1e293b;
+
+      color:white;
+
+      border:1px solid transparent;
+
+      transition:0.3s;
+
+    }
+
+    .input-group input:focus{
+      border-color:#38bdf8;
+      box-shadow:0 0 0 4px rgba(56,189,248,0.15);
+    }
+
+    .row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:15px;
+    }
+
+    .pay-btn{
+
+      width:100%;
+
+      padding:18px;
+
+      border:none;
+
+      border-radius:16px;
+
+      background:linear-gradient(135deg,#38bdf8,#0ea5e9);
+
+      color:white;
+
+      font-size:1rem;
+      font-weight:700;
+
+      cursor:pointer;
+
+      transition:0.3s;
+
+      margin-top:10px;
+
+    }
+
+    .pay-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 15px 30px rgba(14,165,233,0.25);
+    }
+
+    @media(max-width:900px){
+
+      .payment-container{
+        grid-template-columns:1fr;
+      }
+
+      .left{
+        border-right:none;
+        border-bottom:1px solid rgba(255,255,255,0.08);
+      }
+
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <div class="payment-container">
+
+    <!-- LEFT -->
+
+    <div class="left">
+
+      <div class="logo">
+        EventPrime
+      </div>
+
+      <div class="event-box">
+
+        <h2 id="eventTitle">
+          Evento
+        </h2>
+
+        <p>
+          🎟️ Ingresso Premium
+        </p>
+
+        <p>
+          🔒 Pagamento 100% Seguro
+        </p>
+
+        <div class="price" id="eventPrice">
+          R$ 0,00
+        </div>
+
+      </div>
+
+      <div class="security">
+        Seus dados estão protegidos com criptografia avançada.
+        Esta é uma simulação de pagamento para fins acadêmicos.
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="right">
+
+      <h1 class="title">
+        Finalizar Pagamento
+      </h1>
+
+      <p class="subtitle">
+        Preencha os dados abaixo para concluir sua compra.
+      </p>
+
+      <form id="paymentForm">
+
+        <div class="input-group">
+
+          <label>
+            Nome no Cartão
+          </label>
+
+          <input
+            type="text"
+            required
+            placeholder="Digite o nome impresso no cartão"
+          >
+
+        </div>
+
+        <div class="input-group">
+
+          <label>
+            Número do Cartão
+          </label>
+
+          <input
+            type="text"
+            maxlength="19"
+            placeholder="0000 0000 0000 0000"
+            required
+          >
+
+        </div>
+
+        <div class="row">
+
+          <div class="input-group">
+
+            <label>
+              Validade
+            </label>
+
+            <input
+              type="text"
+              placeholder="MM/AA"
+              required
+            >
+
+          </div>
+
+          <div class="input-group">
+
+            <label>
+              CVV
+            </label>
+
+            <input
+              type="password"
+              maxlength="3"
+              placeholder="123"
+              required
+            >
+
+          </div>
+
+        </div>
+
+        <button type="submit" class="pay-btn">
+          Confirmar Pagamento
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    /* =========================
+       EVENTO SELECIONADO
+    ========================== */
+
+    const evento = JSON.parse(
+      localStorage.getItem("eventoSelecionado")
+    );
+
+    if(!evento){
+
+      alert("Nenhum evento selecionado!");
+
+      window.location.href = "index.html";
+
+    }
+
+    document.getElementById("eventTitle")
+      .innerText = evento.titulo;
+
+    document.getElementById("eventPrice")
+      .innerText = `R$ ${evento.preco}`;
+
+    /* =========================
+       PAGAMENTO
+    ========================== */
+
+    const form = document.getElementById("paymentForm");
+
+    form.addEventListener("submit", function(e){
+
+      e.preventDefault();
+
+      const botao = document.querySelector(".pay-btn");
+
+      botao.innerText = "Processando...";
+
+      botao.disabled = true;
+
+      setTimeout(() => {
+
+        alert("Pagamento aprovado com sucesso!");
+
+        localStorage.removeItem("eventoSelecionado");
+
+        window.location.href = "sucesso.html";
+
+      }, 2500);
+
+    });
+
+  </script>
+
+</body>
+</html>

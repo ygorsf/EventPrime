@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>EventPrime | Eventos e Ingressos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0f172a;
+      color: white;
+      min-height: 100vh;
+    }
+
+    /* NAVBAR */
+
+    .navbar {
+
+      width: 100%;
+
+      padding: 20px 8%;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      position: fixed;
+
+      top: 0;
+      left: 0;
+
+      z-index: 1000;
+
+      background: rgba(15, 23, 42, 0.95);
+
+      backdrop-filter: blur(10px);
+
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    }
+
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .menu {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      transition: 0.3s;
+    }
+
+    .menu a:hover {
+      color: #38bdf8;
+    }
+
+    .btn-login {
+
+      padding: 10px 20px;
+
+      border-radius: 10px;
+
+      border: none;
+
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+
+      color: white;
+
+      font-weight: 600;
+
+      cursor: pointer;
+
+      transition: 0.3s;
+
+    }
+
+    .btn-login:hover {
+
+      transform: translateY(-2px);
+
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.3);
+
+    }
+
+    /* USER PROFILE */
+
+    .user-profile {
+
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+    }
+
+    .user-avatar {
+
+      width: 42px;
+      height: 42px;
+
+      border-radius: 50%;
+
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-weight: 700;
+
+      color: white;
+
+      font-size: 1rem;
+
+    }
+
+    .user-name {
+
+      color: white;
+
+      font-weight: 600;
+
+    }
+
+    .logout-btn {
+
+      padding: 10px 16px;
+
+      border: none;
+
+      border-radius: 10px;
+
+      background: #ef4444;
+
+      color: white;
+
+      font-weight: 600;
+
+      cursor: pointer;
+
+      transition: 0.3s;
+
+    }
+
+    .logout-btn:hover {
+
+      background: #dc2626;
+
+    }
+
+    /* HERO */
+
+    .hero {
+
+      padding: 140px 8% 70px;
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+      align-items: center;
+
+      gap: 50px;
+
+    }
+
+    .hero-text h1 {
+
+      font-size: 3.5rem;
+
+      line-height: 1.2;
+
+      margin-bottom: 20px;
+
+    }
+
+    .hero-text span {
+      color: #38bdf8;
+    }
+
+    .hero-text p {
+
+      color: #cbd5e1;
+
+      margin-bottom: 30px;
+
+      font-size: 1rem;
+
+      max-width: 550px;
+
+    }
+
+    .hero-buttons {
+
+      display: flex;
+
+      gap: 15px;
+
+      flex-wrap: wrap;
+
+    }
+
+    .btn-primary,
+    .btn-secondary {
+
+      padding: 14px 28px;
+
+      border-radius: 12px;
+
+      font-weight: 600;
+
+      cursor: pointer;
+
+      transition: 0.3s;
+
+      border: none;
+
+    }
+
+    .btn-primary {
+
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+
+      color: white;
+
+    }
+
+    .btn-secondary {
+
+      background: transparent;
+
+      border: 1px solid rgba(255, 255, 255, 0.2);
+
+      color: white;
+
+    }
+
+    .btn-primary:hover,
+    .btn-secondary:hover {
+      transform: translateY(-3px);
+    }
+
+    .hero-image img:hover {
+        transform: scale(1.09);
+        transition: 1.2s;
+    }
+    .hero-image img {
+
+      width: 100%;
+
+      border-radius: 25px;
+
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+
+      object-fit: cover;
+
+    }
+
+    /* EVENTS */
+
+    .events-section {
+      padding: 40px 8% 80px;
+    }
+
+    .section-title {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      margin-bottom: 35px;
+
+      flex-wrap: wrap;
+
+      gap: 15px;
+
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+    }
+
+    .events-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+      gap: 30px;
+
+    }
+
+    .event-card {
+
+      background: #1e293b;
+
+      border-radius: 20px;
+
+      overflow: hidden;
+
+      transition: 0.4s;
+
+      border: 1px solid rgba(255, 255, 255, 0.05);
+
+    }
+
+    .event-card:hover {
+
+      transform: translateY(-8px);
+
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+
+    }
+
+    .event-image {
+
+      width: 100%;
+
+      height: 220px;
+
+      object-fit: cover;
+
+    }
+
+    .event-content {
+      padding: 22px;
+    }
+
+    .event-tag {
+
+      display: inline-block;
+
+      background: rgba(56, 189, 248, 0.15);
+
+      color: #38bdf8;
+
+      padding: 6px 14px;
+
+      border-radius: 999px;
+
+      font-size: 0.8rem;
+
+      margin-bottom: 15px;
+
+    }
+
+    .event-title {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .event-info {
+
+      color: #cbd5e1;
+
+      font-size: 0.95rem;
+
+      margin-bottom: 8px;
+
+    }
+
+    .event-description {
+
+      color: #94a3b8;
+
+      font-size: 0.92rem;
+
+      margin: 18px 0;
+
+      line-height: 1.7;
+
+    }
+
+    .event-footer {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      margin-top: 20px;
+
+      gap: 15px;
+
+      flex-wrap: wrap;
+
+    }
+
+    .price {
+
+      font-size: 1.4rem;
+
+      font-weight: 700;
+
+      color: #38bdf8;
+
+    }
+
+    .buy-btn {
+
+      padding: 12px 22px;
+
+      border: none;
+
+      border-radius: 12px;
+
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+
+      color: white;
+
+      font-weight: 600;
+
+      cursor: pointer;
+
+      transition: 0.3s;
+
+    }
+
+    .buy-btn:hover {
+
+      transform: scale(1.03);
+
+      box-shadow: 0 10px 20px rgba(14, 165, 233, 0.25);
+
+    }
+
+    /* ABOUT */
+
+    .about-section {
+
+      padding: 80px 8%;
+
+      background: #111827;
+
+    }
+
+    .about-container {
+
+      max-width: 1000px;
+
+      margin: auto;
+
+      text-align: center;
+
+    }
+
+    .about-container h2 {
+
+      font-size: 2.5rem;
+
+      margin-bottom: 25px;
+
+    }
+
+    .about-container p {
+
+      color: #cbd5e1;
+
+      line-height: 2;
+
+      font-size: 1rem;
+
+      margin-bottom: 20px;
+
+    }
+
+    /* FOOTER */
+
+    .footer {
+
+      padding: 30px 8%;
+
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+      text-align: center;
+
+      color: #94a3b8;
+
+    }
+
+    @media(max-width:768px) {
+
+      .hero-text h1 {
+        font-size: 2.5rem;
+      }
+
+      .menu {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 120px;
+      }
+
+    }
+  </style>
+  <script src="https://unpkg.com/parse/dist/parse.min.js"></script>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <header class="navbar">
+
+    <div class="logo">
+      EventPrime
+    </div>
+
+    <nav class="menu">
+
+      <a href="#inicio">Início</a>
+
+      <a href="#eventos">Eventos</a>
+
+      <a href="#sobre">Saiba Mais</a>
+
+      <a href="#contato">Contato</a>
+
+      <!-- ÁREA DO USUÁRIO -->
+
+      <div id="userArea">
+
+        <button class="btn-login" onclick="window.location.href='login.html'">
+          Entrar
+        </button>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero" id="inicio">
+
+    <div class="hero-text">
+
+      <h1>
+        Descubra os melhores <span>eventos</span> da sua cidade
+      </h1>
+
+      <p>
+        Explore shows, festivais, conferências e experiências exclusivas.
+        Compre ingressos de forma rápida, segura e totalmente online.
+      </p>
+
+      <div class="hero-buttons">
+
+        <button class="btn-primary" onclick="scrollToEvents()">
+          Ver Eventos
+        </button>
+
+        <button class="btn-secondary" onclick="scrollToAbout()">
+          Saiba Mais
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="hero-image">
+
+      <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=1400&auto=format&fit=crop"
+        alt="Evento Musical">
+
+    </div>
+
+  </section>
+
+  <!-- EVENTS -->
+
+  <section class="events-section" id="eventos">
+
+    <div class="section-title">
+      <h2>Eventos Disponíveis</h2>
+    </div>
+
+    <div class="events-grid" id="eventsContainer">
+
+
+    </div>
+
+    </div>
+
+    </div>
+
+  </section>
+
+  <!-- SOBRE -->
+
+  <section class="about-section" id="sobre">
+
+    <div class="about-container">
+
+      <h2>
+        Sobre a EventPrime
+      </h2>
+
+      <p>
+        A EventPrime é uma plataforma moderna criada para conectar pessoas
+        aos melhores eventos da cidade. Nosso objetivo é proporcionar uma
+        experiência rápida, segura e intuitiva para compra de ingressos online.
+      </p>
+
+      <p>
+        Trabalhamos com shows, festivais, conferências, eventos culturais,
+        experiências gastronômicas e muito mais. Nossa missão é transformar
+        a maneira como as pessoas descobrem e participam de eventos.
+      </p>
+
+      <p>
+        Com tecnologia de ponta, sistema seguro e interface moderna,
+        buscamos oferecer praticidade tanto para organizadores quanto
+        para participantes.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+
+<footer class="footer" id="contato">
+
+  <div class="footer-container">
+
+    <!-- LOGO / SOBRE -->
+
+    <div class="footer-column">
+
+      <h2 class="footer-logo">
+        EventPrime
+      </h2>
+
+      <p class="footer-text">
+        A EventPrime conecta você aos melhores eventos,
+        shows, festivais e experiências da sua cidade
+        com praticidade e segurança.
+      </p>
+
+    </div>
+
+    <!-- CONTATOS -->
+
+    <div class="footer-column">
+
+      <h3 class="footer-title">
+        Contato
+      </h3>
+
+      <p class="footer-link">
+        📧 contato@eventprime.com
+      </p>
+
+      <p class="footer-link">
+        📞 (81) 99999-9999
+      </p>
+
+      <p class="footer-link">
+        📍 Recife - Pernambuco
+      </p>
+
+    </div>
+
+    <!-- LINKS -->
+
+    <div class="footer-column">
+
+      <h3 class="footer-title">
+        Navegação
+      </h3>
+
+      <a href="#inicio" class="footer-link">
+        Início
+      </a>
+
+      <a href="#eventos" class="footer-link">
+        Eventos
+      </a>
+
+      <a href="#sobre" class="footer-link">
+        Saiba Mais
+      </a>
+
+      <a href="login.html" class="footer-link">
+        Entrar
+      </a>
+
+    </div>
+
+    <!-- REDES -->
+
+    <div class="footer-column">
+
+      <h3 class="footer-title">
+        Redes Sociais
+      </h3>
+
+      <a href="#" class="footer-link">
+        Instagram
+      </a>
+
+      <a href="#" class="footer-link">
+        Facebook
+      </a>
+
+      <a href="#" class="footer-link">
+        LinkedIn
+      </a>
+
+      <a href="#" class="footer-link">
+        YouTube
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- COPYRIGHT -->
+
+  <div class="footer-bottom">
+
+    © 2026 EventPrime — Todos os direitos reservados.
+
+  </div>
+
+</footer>
+  <script>
+
+    /* =========================
+       BACK4APP
+    ========================== */
+
+    Parse.initialize(
+      "2NH5SPacEcGLvCZ8k1Cq56DIJp0sRCI8At25yOXL",
+      "xnymxfl4LHwwAX4oVB9DKgIJvuJntKKute4sBJdf"
+    );
+
+    Parse.serverURL = "https://parseapi.back4app.com/";
+
+    /* =========================
+       SCROLL
+    ========================== */
+
+    function scrollToEvents() {
+
+      document.getElementById('eventos').scrollIntoView({
+        behavior: 'smooth'
+      });
+
+    }
+
+    function scrollToAbout() {
+
+      document.getElementById('sobre').scrollIntoView({
+        behavior: 'smooth'
+      });
+
+    }
+
+    /* =========================
+       COMPRAR INGRESSO
+    ========================== */
+
+    function buyTicket(titulo, preco) {
+
+      const usuario = localStorage.getItem("usuarioLogado");
+
+      if (!usuario) {
+
+        alert("Você precisa estar logado para comprar ingressos!");
+
+        window.location.href = "login.html";
+
+        return;
+
+      }
+
+      /* SALVAR EVENTO ESCOLHIDO */
+
+      localStorage.setItem(
+        "eventoSelecionado",
+        JSON.stringify({
+          titulo,
+          preco
+        })
+      );
+
+      /* REDIRECIONAR */
+
+      window.location.href = "pagamento.html";
+
+    }
+
+    /* =========================
+     USUÁRIO LOGADO
+  ========================== */
+
+    const usuario = JSON.parse(
+      localStorage.getItem("usuarioLogado")
+    );
+
+    const userArea = document.getElementById("userArea");
+
+    if (usuario) {
+
+      const primeiraLetra = usuario.nome.charAt(0).toUpperCase();
+
+      userArea.innerHTML = `
+
+    <div class="user-profile">
+
+      <div class="user-avatar">
+        ${primeiraLetra}
+      </div>
+
+      <div class="user-name">
+        ${usuario.nome}
+      </div>
+
+      <button
+        class="logout-btn"
+        onclick="logout()"
+      >
+        Sair
+      </button>
+
+    </div>
+
+  `;
+
+    }
+
+    /* =========================
+       CARREGAR EVENTOS
+    ========================== */
+
+    async function carregarEventos() {
+
+      try {
+
+        const Evento = Parse.Object.extend("Eventos");
+
+        const query = new Parse.Query(Evento);
+
+        query.descending("createdAt");
+
+        const eventos = await query.find();
+
+        const container = document.getElementById("eventsContainer");
+
+        container.innerHTML = "";
+
+        eventos.forEach(evento => {
+
+          container.innerHTML += `
+
+          <div class="event-card">
+
+            <img
+              class="event-image"
+              src="${evento.get("imagem")}"
+            >
+
+            <div class="event-content">
+
+              <span class="event-tag">
+                ${evento.get("categoria")}
+              </span>
+
+              <h3 class="event-title">
+                ${evento.get("titulo")}
+              </h3>
+
+              <p class="event-info">
+                📍 ${evento.get("local")}
+              </p>
+
+              <p class="event-info">
+                📅 ${evento.get("data")}
+              </p>
+
+              <p class="event-info">
+                ⏰ ${evento.get("horario")}
+              </p>
+
+              <p class="event-description">
+                ${evento.get("descricao")}
+              </p>
+
+              <div class="event-footer">
+
+                <div class="price">
+                  R$ ${evento.get("preco")}
+                </div>
+
+               <button
+  class="buy-btn"
+  onclick="buyTicket(
+    '${evento.get("titulo")}',
+    '${evento.get("preco")}'
+  )"
+>
+  Comprar Ingresso
+</button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        `;
+
+        });
+
+      }
+
+      catch (error) {
+
+        console.error(error);
+
+        alert("Erro ao carregar eventos!");
+
+      }
+
+    }
+
+    carregarEventos();
+    /* =========================
+   LOGOUT
+========================== */
+
+    function logout() {
+
+      localStorage.removeItem("usuarioLogado");
+
+      alert("Logout realizado!");
+
+      window.location.reload();
+
+    }
+
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Cadastro | EventPrime</title>
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- PARSE SDK -->
+  <script src="https://unpkg.com/parse/dist/parse.min.js"></script>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+
+      min-height:100vh;
+
+      background:
+      linear-gradient(rgba(15,23,42,0.88), rgba(15,23,42,0.95)),
+      url('https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1600&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      padding:20px;
+
+    }
+
+    .register-container{
+
+      width:100%;
+      max-width:1200px;
+
+      background:rgba(15,23,42,0.75);
+
+      border:1px solid rgba(255,255,255,0.08);
+
+      backdrop-filter:blur(12px);
+
+      border-radius:30px;
+
+      overflow:hidden;
+
+      display:grid;
+      grid-template-columns:1fr 1fr;
+
+      box-shadow:0 25px 50px rgba(0,0,0,0.45);
+
+    }
+
+    /* LEFT */
+
+    .left{
+
+      padding:60px;
+
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+
+      color:white;
+
+    }
+
+    .logo{
+      font-size:2rem;
+      font-weight:700;
+      color:#38bdf8;
+      margin-bottom:30px;
+    }
+
+    .left h1{
+      font-size:3rem;
+      line-height:1.2;
+      margin-bottom:20px;
+    }
+
+    .left span{
+      color:#38bdf8;
+    }
+
+    .left p{
+      color:#cbd5e1;
+      line-height:1.8;
+      margin-bottom:40px;
+      max-width:500px;
+    }
+
+    .benefits{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .benefit{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      color:#e2e8f0;
+      font-size:0.95rem;
+    }
+
+    /* RIGHT */
+
+    .right{
+
+      background:#111827;
+
+      padding:50px;
+
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+
+    }
+
+    .form-title{
+      color:white;
+      font-size:2rem;
+      margin-bottom:10px;
+    }
+
+    .form-subtitle{
+      color:#94a3b8;
+      margin-bottom:35px;
+      line-height:1.7;
+    }
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+    }
+
+    .input-group{
+      display:flex;
+      flex-direction:column;
+    }
+
+    .full-width{
+      grid-column:1 / -1;
+    }
+
+    .input-group label{
+      color:#cbd5e1;
+      margin-bottom:8px;
+      font-size:0.95rem;
+    }
+
+    .input-group input{
+
+      padding:15px;
+
+      border:none;
+
+      outline:none;
+
+      border-radius:14px;
+
+      background:#1e293b;
+
+      border:1px solid transparent;
+
+      color:white;
+
+      transition:0.3s;
+
+      font-size:0.95rem;
+
+    }
+
+    .input-group input:focus{
+
+      border-color:#38bdf8;
+
+      box-shadow:0 0 0 4px rgba(56,189,248,0.15);
+
+    }
+
+    .terms{
+
+      margin:25px 0;
+
+      display:flex;
+      align-items:flex-start;
+
+      gap:10px;
+
+      color:#cbd5e1;
+
+      font-size:0.9rem;
+
+      line-height:1.6;
+
+    }
+
+    .terms a{
+      color:#38bdf8;
+      text-decoration:none;
+    }
+
+    .register-btn{
+
+      width:100%;
+
+      padding:16px;
+
+      border:none;
+
+      border-radius:14px;
+
+      background:linear-gradient(135deg,#38bdf8,#0ea5e9);
+
+      color:white;
+
+      font-size:1rem;
+      font-weight:600;
+
+      cursor:pointer;
+
+      transition:0.3s;
+
+      margin-bottom:20px;
+
+    }
+
+    .register-btn:hover{
+
+      transform:translateY(-3px);
+
+      box-shadow:0 15px 30px rgba(14,165,233,0.25);
+
+    }
+
+    .login-link{
+
+      text-align:center;
+
+      color:#94a3b8;
+
+      font-size:0.95rem;
+
+    }
+
+    .login-link a{
+
+      color:#38bdf8;
+
+      text-decoration:none;
+
+      font-weight:600;
+
+    }
+
+    @media(max-width:950px){
+
+      .register-container{
+        grid-template-columns:1fr;
+      }
+
+      .left{
+        display:none;
+      }
+
+      .right{
+        padding:40px 25px;
+      }
+
+      .form-grid{
+        grid-template-columns:1fr;
+      }
+
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <div class="register-container">
+
+    <!-- LEFT -->
+
+    <div class="left">
+
+      <div class="logo">
+        EventPrime
+      </div>
+
+      <h1>
+        Crie sua conta e viva grandes <span>experiências</span>
+      </h1>
+
+      <p>
+        Cadastre-se gratuitamente para acessar eventos exclusivos,
+        comprar ingressos online e acompanhar tudo em tempo real.
+      </p>
+
+      <div class="benefits">
+
+        <div class="benefit">
+          🎟️ Compra rápida de ingressos
+        </div>
+
+        <div class="benefit">
+          ⚡ Eventos atualizados diariamente
+        </div>
+
+        <div class="benefit">
+          📱 Ingressos digitais instantâneos
+        </div>
+
+        <div class="benefit">
+          🔒 Segurança e proteção de dados
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="right">
+
+      <h2 class="form-title">
+        Criar Conta
+      </h2>
+
+      <p class="form-subtitle">
+        Preencha suas informações para começar
+      </p>
+
+      <form target="_blank" id="registerForm">
+
+        <div class="form-grid">
+
+          <div class="input-group">
+
+            <label>Nome</label>
+
+            <input
+              type="text"
+              id="name"
+              placeholder="Digite seu nome"
+              required
+            >
+
+          </div>
+
+          <div class="input-group">
+
+            <label>Sobrenome</label>
+
+            <input
+              type="text"
+              id="lastname"
+              placeholder="Digite seu sobrenome"
+              required
+            >
+
+          </div>
+
+          <div class="input-group full-width">
+
+            <label>Email</label>
+
+            <input
+              type="email"
+              id="email"
+              placeholder="Digite seu email"
+              required
+            >
+
+          </div>
+
+          <div class="input-group">
+
+            <label>Senha</label>
+
+            <input
+              type="password"
+              id="password"
+              placeholder="Crie uma senha"
+              required
+            >
+
+          </div>
+
+          <div class="input-group">
+
+            <label>Confirmar Senha</label>
+
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Confirme sua senha"
+              required
+            >
+
+          </div>
+
+        </div>
+
+        <div class="terms">
+
+          <input type="checkbox" required>
+
+          <span>
+            Eu concordo com os
+            <a href="#">Termos de Uso</a>
+            e
+            <a href="#">Política de Privacidade</a>
+          </span>
+
+        </div>
+
+        <button type="submit" class="register-btn">
+          Criar Conta
+        </button>
+
+      </form>
+
+      <div class="login-link">
+
+        Já possui conta?
+        <a href="login.html">
+          Fazer Login
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    /* =========================
+       CONFIGURAÇÃO BACK4APP
+    ========================== */
+
+    Parse.initialize(
+      "2NH5SPacEcGLvCZ8k1Cq56DIJp0sRCI8At25yOXL",
+      "xnymxfl4LHwwAX4oVB9DKgIJvuJntKKute4sBJdf"
+    );
+
+    Parse.serverURL = "https://parseapi.back4app.com/";
+
+    /* LIMPA SESSÕES ANTIGAS */
+
+    localStorage.clear();
+    sessionStorage.clear();
+
+    /* =========================
+       FORMULÁRIO
+    ========================== */
+
+    const form = document.getElementById("registerForm");
+
+    form.addEventListener("submit", async (e) => {
+
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const lastname = document.getElementById("lastname").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      /* VALIDAÇÃO */
+
+      if(password !== confirmPassword){
+
+        alert("As senhas não coincidem!");
+        return;
+
+      }
+
+      try{
+
+        /* DESLOGA QUALQUER USUÁRIO */
+
+        await Parse.User.logOut();
+
+        /* CRIA USUÁRIO */
+
+        const user = new Parse.User();
+
+        user.set("username", email);
+        user.set("email", email);
+        user.set("password", password);
+
+        user.set("name", name);
+        user.set("lastname", lastname);
+
+        /* SALVA NO BACK4APP */
+
+        await user.signUp();
+
+        alert("Conta criada com sucesso!");
+
+        console.log("Usuário criado:", user);
+
+        /* REDIRECIONAMENTO */
+
+        window.location.href = "index.html";
+
+      }
+
+      catch(error){
+
+        console.error(error);
+
+        alert("Erro: " + error.message);
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>

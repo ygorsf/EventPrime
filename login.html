@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Login | EventPrime</title>
+
+  <!-- GOOGLE FONTS -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- PARSE SDK -->
+
+  <script src="https://unpkg.com/parse/dist/parse.min.js"></script>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+
+      min-height:100vh;
+
+      background:
+      linear-gradient(rgba(15,23,42,0.85), rgba(15,23,42,0.95)),
+      url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1600&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      padding:20px;
+
+    }
+
+    .login-container{
+
+      width:100%;
+      max-width:1100px;
+
+      display:grid;
+      grid-template-columns:1fr 1fr;
+
+      background:rgba(15,23,42,0.75);
+
+      border:1px solid rgba(255,255,255,0.08);
+
+      backdrop-filter:blur(12px);
+
+      border-radius:30px;
+
+      overflow:hidden;
+
+      box-shadow:0 25px 50px rgba(0,0,0,0.4);
+
+    }
+
+    /* LEFT */
+
+    .left{
+
+      padding:60px;
+
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+
+      color:white;
+
+    }
+
+    .logo{
+
+      font-size:2rem;
+      font-weight:700;
+
+      color:#38bdf8;
+
+      margin-bottom:30px;
+
+    }
+
+    .left h1{
+
+      font-size:3rem;
+      line-height:1.2;
+
+      margin-bottom:20px;
+
+    }
+
+    .left span{
+      color:#38bdf8;
+    }
+
+    .left p{
+
+      color:#cbd5e1;
+
+      line-height:1.8;
+
+      margin-bottom:35px;
+
+      max-width:500px;
+
+    }
+
+    .features{
+
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+
+    }
+
+    .feature{
+
+      display:flex;
+      align-items:center;
+      gap:12px;
+
+      color:#e2e8f0;
+
+      font-size:0.95rem;
+
+    }
+
+    /* RIGHT */
+
+    .right{
+
+      background:#111827;
+
+      padding:60px 50px;
+
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+
+    }
+
+    .form-title{
+
+      color:white;
+
+      font-size:2rem;
+
+      margin-bottom:10px;
+
+    }
+
+    .form-subtitle{
+
+      color:#94a3b8;
+
+      margin-bottom:35px;
+
+    }
+
+    .input-group{
+
+      margin-bottom:20px;
+
+      display:flex;
+      flex-direction:column;
+
+    }
+
+    .input-group label{
+
+      color:#cbd5e1;
+
+      margin-bottom:8px;
+
+      font-size:0.95rem;
+
+    }
+
+    .input-group input{
+
+      padding:15px;
+
+      border:none;
+
+      outline:none;
+
+      border-radius:14px;
+
+      background:#1e293b;
+
+      color:white;
+
+      border:1px solid transparent;
+
+      transition:0.3s;
+
+      font-size:0.95rem;
+
+    }
+
+    .input-group input:focus{
+
+      border-color:#38bdf8;
+
+      box-shadow:0 0 0 4px rgba(56,189,248,0.15);
+
+    }
+
+    .options{
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      margin-bottom:25px;
+
+      flex-wrap:wrap;
+
+      gap:10px;
+
+    }
+
+    .remember{
+
+      display:flex;
+      align-items:center;
+      gap:8px;
+
+      color:#cbd5e1;
+
+      font-size:0.9rem;
+
+    }
+
+    .forgot{
+
+      color:#38bdf8;
+
+      text-decoration:none;
+
+      font-size:0.9rem;
+
+    }
+
+    .login-btn{
+
+      width:100%;
+
+      padding:15px;
+
+      border:none;
+
+      border-radius:14px;
+
+      background:linear-gradient(135deg,#38bdf8,#0ea5e9);
+
+      color:white;
+
+      font-size:1rem;
+      font-weight:600;
+
+      cursor:pointer;
+
+      transition:0.3s;
+
+      margin-bottom:20px;
+
+    }
+
+    .login-btn:hover{
+
+      transform:translateY(-3px);
+
+      box-shadow:0 15px 30px rgba(14,165,233,0.25);
+
+    }
+
+    .register{
+
+      text-align:center;
+
+      color:#94a3b8;
+
+      font-size:0.95rem;
+
+    }
+
+    .register a{
+
+      color:#38bdf8;
+
+      text-decoration:none;
+
+      font-weight:600;
+
+    }
+
+    @media(max-width:900px){
+
+      .login-container{
+        grid-template-columns:1fr;
+      }
+
+      .left{
+        display:none;
+      }
+
+      .right{
+        padding:50px 30px;
+      }
+
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <div class="login-container">
+
+    <!-- LEFT -->
+
+    <div class="left">
+
+      <div class="logo">
+        EventPrime
+      </div>
+
+      <h1>
+        Entre e descubra os melhores <span>eventos</span>
+      </h1>
+
+      <p>
+        Faça login para comprar ingressos,
+        acompanhar seus pedidos e acessar experiências exclusivas.
+      </p>
+
+      <div class="features">
+
+        <div class="feature">
+          🎟️ Compra rápida e segura
+        </div>
+
+        <div class="feature">
+          ⚡ Eventos atualizados em tempo real
+        </div>
+
+        <div class="feature">
+          📱 Ingressos digitais com QR Code
+        </div>
+
+        <div class="feature">
+          🔒 Plataforma segura e moderna
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="right">
+
+      <h2 class="form-title">
+        Login
+      </h2>
+
+      <p class="form-subtitle">
+        Acesse sua conta para continuar
+      </p>
+
+      <form id="loginForm">
+
+        <div class="input-group">
+
+          <label>Email</label>
+
+          <input
+            type="email"
+            id="email"
+            placeholder="Digite seu email"
+            required
+          >
+
+        </div>
+
+        <div class="input-group">
+
+          <label>Senha</label>
+
+          <input
+            type="password"
+            id="password"
+            placeholder="Digite sua senha"
+            required
+          >
+
+        </div>
+
+        <div class="options">
+
+          <div class="remember">
+            <input type="checkbox">
+            <span>Lembrar de mim</span>
+          </div>
+
+          <a href="#" class="forgot">
+            Esqueceu a senha?
+          </a>
+
+        </div>
+
+        <button type="submit" class="login-btn">
+          Entrar
+        </button>
+
+      </form>
+
+      <div class="register">
+
+        Não possui conta?
+
+        <a href="cadastro.html">
+          Criar Conta
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    /* =========================
+       CONFIGURAÇÃO BACK4APP
+    ========================== */
+
+    Parse.initialize(
+      "2NH5SPacEcGLvCZ8k1Cq56DIJp0sRCI8At25yOXL",
+      "xnymxfl4LHwwAX4oVB9DKgIJvuJntKKute4sBJdf"
+    );
+
+    Parse.serverURL = "https://parseapi.back4app.com/";
+
+    /* =========================
+       LOGIN
+    ========================== */
+
+    const form = document.getElementById('loginForm');
+
+    form.addEventListener('submit', async function(e){
+
+      e.preventDefault();
+
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      try{
+
+        /* LOGIN NO BACK4APP */
+
+        const user = await Parse.User.logIn(email, password);
+
+        console.log("Usuário logado:", user);
+
+        alert('Login realizado com sucesso!');
+
+        /* SALVA DADOS DO USUÁRIO */
+
+        localStorage.setItem(
+          "usuarioLogado",
+          JSON.stringify({
+            id: user.id,
+            nome: user.get("name"),
+            sobrenome: user.get("lastname"),
+            email: user.get("email")
+          })
+        );
+
+        /* REDIRECIONA */
+
+        window.location.href = "index.html";
+
+      }
+
+      catch(error){
+
+        console.error(error);
+
+        alert("Email ou senha inválidos!");
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
